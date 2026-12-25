@@ -1,0 +1,51 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Calculateur d’invocations 7DS Origin</title>
+<meta name="claude:search" content="Calculateur d’invocations 7DS Origin pour les nouveaux héros vedettes à partir de la version 3.0. On saisit ses cristaux et ses tickets pour voir ses chances par palier, de P4 à P10. Design sombre.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}*{box-sizing:border-box}
+body{margin:0;background:#07050a;color:#f1ebf5;font:17px/1.4 system-ui,sans-serif}main{max-width:620px;margin:auto;padding:20px}
+h1{color:#ff5466;font:900 clamp(34px,10vw,54px)/1 Georgia,serif;text-align:center}
+section{background:#120b18;border:1px solid #4a1f33;border-top:4px solid #c0152f;padding:16px;margin-bottom:16px}
+label{display:block;margin-bottom:12px}input,select{display:block;width:100%;margin-top:4px;padding:11px;font:inherit;background:#1d1227;color:#fff;border:1px solid #6b3a55}
+summary{cursor:pointer;color:#f2b84b;margin-bottom:12px}.big{font-size:28px;font-weight:700;color:#f2b84b;margin:4px 0}
+.r{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #33203f}.bar{height:6px;background:#c0152f}small{color:#b9aec4}
+</style></head><body><main>
+<h1 id="h">Calculateur d’invocations</h1>
+<p style="text-align:center">7DS Origin : calcule tes chances sur les nouveaux héros (3.0 et après)</p>
+<section>
+<label>Personnage visé (facultatif)<input id="n" type="text" maxlength="30" placeholder="Nom du héros"></label>
+<label>Mes cristaux (Star Fragments)<input id="c" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+<label>Mes tickets valables sur cette bannière<input id="k" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+<label>Mes Traînées stellaires cristallisées<input id="t" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+<details><summary>J’ai déjà commencé à invoquer</summary>
+<label>Tirages déjà faits sur cette bannière<input id="d" type="number" min="0" placeholder="0"></label>
+<label>Tirages depuis mon dernier SSR (0 à 79)<input id="y" type="number" min="0" max="79" placeholder="0"></label>
+<label>Mon dernier SSR était un 50/50 perdu ?<select id="g"><option value="0">Non</option><option value="1">Oui</option></select></label>
+<label>Exemplaires du héros vedette déjà tirés (sans les cadeaux)<input id="m" type="number" min="0" placeholder="0"></label>
+<label>Doublons déjà achetés en boutique<select id="a"><option>0</option><option>1</option><option>2</option></select></label>
+</details></section>
+<section id="out" aria-live="polite"></section>
+<small>Guide non officiel. 0,8 % SSR, 0,4 % héros vedette, SSR au 80e tirage, cadeaux à 120 et 200, doublon à 180 Traînées (2 maximum). Sans soft pity. Sur une nouvelle bannière, les cadeaux 120 et 200 repartent de zéro ; le compteur SSR est conservé. Ne vaut pas pour les anciens héros à 3 armes. À vérifier en jeu.</small>
+</main><script>
+const $=i=>document.getElementById(i),v=(i,x)=>Math.min(x,Math.max(0,Math.floor(+$(i).value||0)));
+// pire cas : héros vedettes tirés après i tirages
+const worst=(o,i)=>{const f=(o.g?80:160)-o.y;return i<f?0:1+Math.floor((i-f)/160)};
+const level=(o,copies,i)=>{const c=copies+(o.d+i>=120)+(o.d+i>=200);return c?Math.min(10,3+c+o.a+o.buy):0};
+function odds(o,N){
+let s=new Float64Array(1280),u=new Float64Array(1280);s[o.y*16+o.g*8+Math.min(o.m,7)]=1;
+for(let n=0;n<N;n++){u.fill(0);for(let k=0;k<1280;k++){const p=s[k];if(!p)continue;const y=k>>4,g=(k>>3)&1,m=k&7,q=y>=79?1:.008;
+if(q<1)u[k+16]+=p*(1-q);u[Math.min(m+1,7)]+=p*q*(g?1:.5);if(!g)u[8+m]+=p*q*.5}[s,u]=[u,s]}
+const r=new Array(11).fill(0);for(let k=0;k<1280;k++)r[level(o,k&7,N)]+=s[k];return r}
+function read(){const o={c:v('c',1e7),k:v('k',5000),t:v('t',1e5),d:v('d',5000),y:v('y',79),g:+$('g').value,m:v('m',7),a:+$('a').value};o.buy=Math.min(2-o.a,Math.floor(o.t/180));return o}
+function show(){
+const o=read(),total=Math.floor(o.c/300)+o.k,N=Math.min(total,2000),r=odds(o,N),sure=level(o,o.m+worst(o,N),N);
+let need=0;while(level(o,o.m+worst(o,need),need)<10)need++;
+let h=`<div>Tu peux faire</div><div class="big">${total} tirages</div><div>Palier garanti : <b>${sure?'P'+sure:'aucun'}</b></div><div>Achats boutique possibles : ${o.buy}</div>`;
+for(let i=4;i<=10;i++){const p=sure>=i?100:Math.min(99.999,r.slice(i).reduce((a,b)=>a+b,0)*100);
+const txt=sure>=i?'100':p>99.99?'plus de 99,99':p>0&&p<.01?'moins de 0,01':p.toFixed(2).replace('.',',');
+h+=`<div class="r"><span>P${i} ou mieux</span><b>${txt} %</b></div><div class="bar" style="width:${p}%"></div>`}
+if(total>=need)h+='<p class="big">P10 garanti !</p>';
+else{const miss=(need-o.k)*300-o.c;h+=`<p>Pour un P10 garanti, il te manque</p><div class="big">${miss.toLocaleString('fr-FR')} cristaux</div><small>soit ${need-total} tirages de plus${o.buy+o.a<2?' (moins avec les 2 doublons boutique)':''}</small>`}
+$('out').innerHTML=h;$('h').textContent=$('n').value.trim()||'Calculateur d’invocations'}
+document.addEventListener('input',show);document.addEventListener('change',show);show();
+</script></body></html>
