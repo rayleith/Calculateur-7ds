@@ -1,19 +1,65 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Calculateur d’invocations 7DS Origin</title>
 <meta name="claude:search" content="Calculateur d’invocations 7DS Origin pour les nouveaux héros vedettes à partir de la version 3.0. On saisit ses cristaux et ses tickets pour voir ses chances par palier, de P4 à P10. Design sombre.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}*{box-sizing:border-box}
-body{margin:0;background:#07050a;color:#f1ebf5;font:17px/1.4 system-ui,sans-serif}main{max-width:620px;margin:auto;padding:20px}
-h1{color:#ff5466;font:900 clamp(34px,10vw,54px)/1 Georgia,serif;text-align:center}
-section{background:#120b18;border:1px solid #4a1f33;border-top:4px solid #c0152f;padding:16px;margin-bottom:16px}
-label{display:block;margin-bottom:12px}input,select{display:block;width:100%;margin-top:4px;padding:11px;font:inherit;background:#1d1227;color:#fff;border:1px solid #6b3a55}
-summary{cursor:pointer;color:#f2b84b;margin-bottom:12px}.big{font-size:28px;font-weight:700;color:#f2b84b;margin:4px 0}
-.r{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #33203f}.bar{height:6px;background:#c0152f}small{color:#b9aec4}
-.box{margin-top:20px;padding:16px;text-align:center;border:3px solid}.box h2{margin:0 0 4px}.num{font-size:42px;font-weight:800;margin-top:8px}.pire{background:#3a0810;border-color:#ff4d5e}.pire h2,.pire .num{color:#ff7d89}.best{background:#06301c;border-color:#3ddc84}.best h2,.best .num{color:#5ff0a0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:radial-gradient(900px 500px at 50% -80px,#5b1f96 0,#1e0a35 45%,#08050b 100%) #08050b;color:#f7f0f4;font:18px/1.5 'Nunito Sans',system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:16px 14px 110px}
+header{text-align:center;padding:18px 0 22px}header p{margin:6px 0;color:#f4c96a;font-weight:800}
+h1{margin:4px 0;font:900 clamp(32px,8vw,56px)/1.1 Cinzel,serif;color:#fff;text-shadow:0 0 24px #a63cff,0 3px 0 #24083f}
+h2{margin:0 0 14px;font:700 clamp(21px,5vw,28px)/1.25 Cinzel,serif;color:#f4c96a}h3{color:#c9a0ff;margin:22px 0 6px}
+section,.card{background:linear-gradient(180deg,#1b0f20,#110a16);border:1px solid #4b2a70;border-top:4px solid #9b3df0;border-radius:14px;padding:20px 16px;margin-bottom:20px;box-shadow:0 10px 30px #0008}
+label{display:block;margin-bottom:16px;font-weight:800}
+input,select{display:block;width:100%;min-height:56px;margin-top:6px;padding:10px 14px;font:800 21px 'Nunito Sans',sans-serif;background:#08050b;color:#fff;border:2px solid #7450a8;border-radius:10px}
+input:focus,select:focus{outline:3px solid #f4c96a;border-color:#f4c96a}
+input[type=checkbox]{display:inline;width:26px;height:26px;min-height:0;vertical-align:middle;margin:0 8px 0 0;accent-color:#9b3df0}
+summary{cursor:pointer;color:#f4c96a;font-weight:800;padding:14px;border:2px dashed #7450a8;border-radius:10px;margin:8px 0 14px}
+small{color:#cdbfd0;font-size:15px}.big{font:900 40px Cinzel,serif;color:#f4c96a;margin:2px 0 10px}
+.r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #3a2246}.r b{text-align:right;font-size:20px}
+.bar{height:8px;border-radius:8px;background:linear-gradient(90deg,#9b3df0,#f4c96a)}
+.duo{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:16px}
+.box{padding:18px 14px;text-align:center;border:3px solid;border-radius:14px}.box h2{color:inherit;margin-bottom:6px}
+.num{font:900 clamp(36px,9vw,50px)/1.2 'Nunito Sans',sans-serif;margin-top:8px}
+.pire{background:#43081a;border-color:#ff4d63;color:#ffd5da}.best{background:#062d22;border-color:#3ddc97;color:#d4ffe9}.cart{background:#2b1d05;border-color:#f4c96a;margin-top:16px}.cart .num{color:#f4c96a}
+.box small{color:inherit}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #3a2246}.item select{width:92px;flex:none}.mini{margin:8px 0 0;font-size:16px}
+nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:#0b0710f2;border-top:2px solid #9b3df0}
+nav a{color:#fff;text-align:center;text-decoration:none;font-weight:800;font-size:14px;padding:8px 2px;border-radius:10px;background:#2a1030}nav a span{display:block;font-size:20px}
+.scene{display:block;width:100%;height:auto;border:2px solid #f4c96a;border-radius:16px;margin-bottom:16px;box-shadow:0 0 30px #9b3df088}
+/* refonte visuelle */
+:root{--or:#d4ad5c;--mag:#d63cf0}
+body{background:radial-gradient(700px 420px at 12% 0,#3b0f5c88,transparent),radial-gradient(600px 500px at 100% 35%,#6b105c55,transparent),#09070d;background-attachment:fixed;color:#f6efdf}
+main{max-width:860px}h1,h2,h3{font-family:Cinzel,Georgia,serif}
+h1{color:#f6efdf;text-shadow:0 0 18px #a63cff,0 3px 0 #000}header p{color:var(--or);letter-spacing:.03em}
+h2{color:var(--or);border-bottom:1px solid #d4ad5c66;padding-bottom:10px}h2::before{content:"✦ ";color:var(--mag)}h3{color:#e3a6ff}
+section,.card{background:linear-gradient(160deg,#1c1526,#100d15 70%);border:1px solid #d4ad5c77;border-top:3px solid var(--or);border-radius:6px 22px;box-shadow:inset 0 0 0 4px #09070d,inset 0 0 0 5px #9b3df044,0 14px 36px #000a;padding:24px 20px}
+input,select{background:#09070d;color:#f6efdf;border:1px solid #d4ad5c88;transition:border-color .2s,box-shadow .2s}
+input:hover,select:hover{border-color:var(--or)}input:focus,select:focus{outline:2px solid var(--mag);border-color:var(--mag);box-shadow:0 0 16px #d63cf066}
+input[type=checkbox]{accent-color:#9b3df0}
+summary{color:var(--or);border:1px solid #d4ad5c66;background:#2a123f}summary:hover{background:#3d1a5a}
+.r{border-bottom-color:#d4ad5c33}.r b,.big{color:#ffe7a8}.num{font-variant-numeric:tabular-nums}
+.bar{background:linear-gradient(90deg,#6d22b8,var(--mag),var(--or))}
+.box{border-width:2px;border-radius:6px 22px}.box h2{border:0;padding:0}.box h2::before{content:none}
+.cart{background:linear-gradient(160deg,#33240c,#150f08);border-color:var(--or)}
+.item{border-bottom-color:#d4ad5c33}
+.scene{border:1px solid var(--or);border-radius:6px 28px;box-shadow:0 0 0 4px #09070d,0 0 0 5px #d4ad5c66,0 0 34px #9b3df077}
+nav{background:#0c0911f5;border-top:1px solid var(--or)}nav a{background:#1c1526;border:1px solid #d4ad5c55;color:#f6efdf;transition:transform .2s,background .2s}
+nav a:hover,nav a:focus-visible{background:#4a1d70;border-color:var(--mag);transform:translateY(-3px)}
+@media(min-width:900px){nav{left:50%;right:auto;transform:translateX(-50%);width:640px;border:1px solid var(--or);border-bottom:0;border-radius:18px 18px 0 0}}
+@media(min-width:900px){.scene{height:200px}header{padding-top:6px}}
+@media(min-width:2400px){body{zoom:1.7}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.cd{border:1px solid var(--or);border-radius:6px 24px;background:linear-gradient(160deg,#2a123f,#100d15);box-shadow:0 0 30px #9b3df066;padding:16px 10px;margin-bottom:16px}
+.cdt{display:block;color:var(--or);font-size:clamp(18px,5vw,24px);margin-bottom:10px}#cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#cd div{background:#09070d;border:1px solid #d4ad5c66;border-radius:10px;padding:8px 2px;font-size:14px}#cd strong{display:block;font:900 clamp(28px,9vw,48px)/1.2 'Nunito Sans',sans-serif;font-variant-numeric:tabular-nums}#cd .fin{grid-column:1/-1;font-size:22px}
 </style></head><body><main>
+<header><div class="cd" role="timer" aria-label="Compte à rebours avant le 30 décembre"><b class="cdt">⏳ Meliodas Assaut dans</b><div id="cd"></div><small>30 décembre vers 10 h (heure de Paris), horaire indicatif</small></div>
+<p>7DS Origin · Meliodas Assaut arrive le 30 décembre</p>
 <h1 id="h">Calculateur d’invocations</h1>
-<p style="text-align:center">7DS Origin : calcule tes chances sur les nouveaux héros (3.0 et après)</p>
-<section>
+<p style="color:#f7f0f4;font-weight:400">Remplis tes ressources : tout se calcule tout seul.</p></header>
+<section id="s1"><h2>1. Mes ressources</h2>
 <label>Personnage visé (facultatif)<input id="n" type="text" maxlength="30" placeholder="Nom du héros"></label>
 <label>Mes cristaux (Star Fragments)<input id="c" type="number" min="0" inputmode="numeric" placeholder="0"></label>
 <label>Mes tickets valables sur cette bannière<input id="k" type="number" min="0" inputmode="numeric" placeholder="0"></label>
@@ -25,9 +71,16 @@ summary{cursor:pointer;color:#f2b84b;margin-bottom:12px}.big{font-size:28px;font
 <label>Exemplaires du héros vedette déjà tirés (sans les cadeaux)<input id="m" type="number" min="0" placeholder="0"></label>
 <label>Doublons déjà achetés en boutique<select id="a"><option>0</option><option>1</option><option>2</option></select></label>
 </details></section>
-<section id="out" aria-live="polite"></section>
+<div id="s2"><section id="out" aria-live="polite"></section></div>
+<section id="s3"><h2>3. 🛒 La boutique : je choisis mes packs</h2><p>Tu sais déjà quoi acheter ? Choisis tes packs : tu vois le prix et ce que ça te donne.</p><div id="shop"></div><div id="cart"></div></section>
+<section id="s4"><h2>4. 💡 La façon la moins chère</h2><p>Tu as un objectif ? Voici quoi acheter pour l’atteindre au meilleur prix.</p>
+<label><input id="x2" type="checkbox" style="width:auto;display:inline"> J’ai encore le x2 du premier achat sur tous les packs de Mémoire stellaire</label>
+<label><input id="hiver" type="checkbox" style="width:auto;display:inline"> Les tickets vacances d’hiver marchent sur ma bannière</label>
+<label><input id="select" type="checkbox" style="width:auto;display:inline"> Les tickets sélection spéciale marchent sur ma bannière</label>
+<div id="eur"></div></section>
+<small>Prix relevés le 26/12/2026 : le prix en boutique fait foi. 1 ticket = 300 fragments ; 1 Mémoire stellaire = 1 fragment (à vérifier en jeu).</small>
 <small>Guide non officiel. 0,8 % SSR, 0,4 % héros vedette, SSR au 80e tirage, cadeaux à 120 et 200, doublon à 180 Traînées (2 maximum). Sans soft pity. Sur une nouvelle bannière, les cadeaux 120 et 200 repartent de zéro ; le compteur SSR est conservé. Ne vaut pas pour les anciens héros à 3 armes. À vérifier en jeu.</small>
-</main><script>
+</main><nav aria-label="Aller à"><a href="#s1"><span>💎</span>Ressources</a><a href="#s2"><span>📊</span>Résultats</a><a href="#s3"><span>🛒</span>Boutique</a><a href="#s4"><span>💶</span>Prix mini</a></nav><script>
 const $=i=>document.getElementById(i),v=(i,x)=>Math.min(x,Math.max(0,Math.floor(+$(i).value||0)));
 // pire cas : héros vedettes tirés après i tirages
 const worst=(o,i)=>{const f=(o.g?80:160)-o.y;return i<f?0:1+Math.floor((i-f)/160)};
@@ -38,16 +91,49 @@ for(let n=0;n<N;n++){u.fill(0);for(let k=0;k<1280;k++){const p=s[k];if(!p)contin
 if(q<1)u[k+16]+=p*(1-q);u[Math.min(m+1,7)]+=p*q*(g?1:.5);if(!g)u[8+m]+=p*q*.5}[s,u]=[u,s]}
 const r=new Array(11).fill(0);for(let k=0;k<1280;k++)r[level(o,k&7,N)]+=s[k];return r}
 function read(){const o={c:v('c',1e7),k:v('k',5000),t:v('t',1e5),d:v('d',5000),y:v('y',79),g:+$('g').value,m:v('m',7),a:+$('a').value};o.buy=Math.min(2-o.a,Math.floor(o.t/180));return o}
+const MEM=[[120,.75],[600,3.72],[1900,11.14],[3800,22.27],[6200,37.12],[12200,74.24]];
+const LOTS=[['hiver','Lot spécial vacances d’hiver',5,24.34,2],['hiver','Lot spécial vacances d’hiver 3',10,76.05,1],['select','Lot sélection spéciale de héros 1',5,3.72,2],['select','Lot sélection spéciale de héros 2',10,11.14,1],['select','Lot sélection spéciale de héros 3',20,22.27,1]];
+const nb=x=>x.toLocaleString('fr-FR'),eu=x=>x.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+function cheapest(miss){const T=Math.ceil(miss/10),cost=new Array(T+1).fill(Infinity),pick=[],once=[];cost[0]=0;
+for(let i=1;i<=T;i++)MEM.forEach((p,j)=>{const c=cost[Math.max(0,i-p[0]/10)]+p[1];if(c<cost[i]){cost[i]=c;pick[i]=j}});
+if($('x2').checked)MEM.forEach(p=>once.push([`${nb(p[0])} Mémoire stellaire avec x2 (${nb(p[0]*2)})`,p[0]*2,p[1]]));
+for(const[group,name,tickets,price,limit]of LOTS)if(price&&$(group).checked)for(let k=0;k<limit;k++)once.push([name,tickets*300,price]);
+const took=once.map(([,value,price])=>{const t=new Uint8Array(T+1);for(let i=T;i>0;i--){const c=cost[Math.max(0,i-value/10)]+price;if(c<cost[i]){cost[i]=c;t[i]=1}}return t});
+const count={},add=n=>count[n]=(count[n]||0)+1;let i=T;
+for(let k=once.length-1;k>=0;k--)if(took[k][i]){add(once[k][0]);i=Math.max(0,i-once[k][1]/10)}
+while(i>0){const p=MEM[pick[i]];add(`${nb(p[0])} Mémoire stellaire`);i=Math.max(0,i-p[0]/10)}
+return{price:cost[T],count}}
+function euros(list){let h=list.map(([title,miss])=>{if(!miss)return `<div class="r"><span>${title}</span><b>✅ 0 €</b></div>`;const r=cheapest(miss);
+return `<div class="r"><span><b>Pour obtenir : ${title}</b><br>À acheter :<br><small>${Object.entries(r.count).map(([n,q])=>q+' × '+n).join('<br>')}</small></span><b>Total<br>${eu(r.price)}</b></div>`}).join('');
+$('eur').innerHTML=h}
+const opts=n=>Array.from({length:n+1},(_,i)=>`<option value="${i}">${i}</option>`).join('');
+$('shop').innerHTML='<h3>Lots de tickets</h3>'+LOTS.map(([,name,t,price,limit],j)=>`<div class="item"><div><b>${name}</b><br><small>${t} tickets · ${price?eu(price):'prix à compléter'} · max ${limit}</small></div><select id="l${j}" aria-label="Quantité ${name}" ${price?'':'disabled'}>${opts(limit)}</select></div>`).join('')+'<h3>Mémoire stellaire</h3>'+MEM.map(([n,price],j)=>`<div class="item"><div><b>${nb(n)}</b> · ${eu(price)}<br><label class="mini"><input type="checkbox" id="d${j}"> x2 1er achat (+${nb(n)})</label></div><select id="q${j}" aria-label="Quantité ${n}">${opts(10)}</select></div>`).join('');
+function cart(o){let price=0,frag=0,tickets=0;
+LOTS.forEach(([,,t,p],j)=>{const q=+$('l'+j).value||0;if(p){price+=q*p;tickets+=q*t}});
+MEM.forEach(([n,p],j)=>{const q=+$('q'+j).value||0;price+=q*p;frag+=q*n+(q&&$('d'+j).checked?n:0)});
+const x={...o,c:o.c+frag,k:o.k+tickets},total=Math.floor(x.c/300)+x.k,N=Math.min(total,2000),sure=level(x,x.m+worst(x,N),N),p10=sure>=10?100:Math.min(99.99,odds(x,N)[10]*100);
+const line=(a,b)=>`<div class="r"><span>${a}</span><b>${b}</b></div>`,gift=g=>o.d+total>=g?'✅ garanti':`encore ${g-o.d-total} tirages`;
+$('cart').innerHTML=`<div class="box cart"><h2>Mon panier</h2><div class="num">${eu(price)}</div>`+line('J’ajoute',`${nb(frag)} fragments + ${tickets} tickets`)+line('Tirages au total',total)+line('Cadeau des 120',gift(120))+line('Cadeau des 200',gift(200))+line('Palier garanti',sure?'P'+sure:'aucun')+line('Chances de P10',p10.toFixed(2).replace('.',',')+' %')+'</div>'}
 function show(){
 const o=read(),total=Math.floor(o.c/300)+o.k,N=Math.min(total,2000),r=odds(o,N),sure=level(o,o.m+worst(o,N),N);
 let need=0;while(level(o,o.m+worst(o,need),need)<10)need++;
-let h=`<div>Tu peux faire</div><div class="big">${total} tirages</div><div>Palier garanti : <b>${sure?'P'+sure:'aucun'}</b></div><div>Achats boutique possibles : ${o.buy}</div>`;
+let h=`<h2>2. Mes résultats</h2><div>Tu peux faire</div><div class="big">${total} tirages</div><div>Palier garanti : <b>${sure?'P'+sure:'aucun'}</b></div><div>Achats boutique possibles : ${o.buy}</div>`;
+h+=`<details id="ch" ${$('ch')?.open?'open':''}><summary>Voir mes chances de P4 à P10</summary>`;
 for(let i=4;i<=10;i++){const p=sure>=i?100:Math.min(99.999,r.slice(i).reduce((a,b)=>a+b,0)*100);
 const txt=sure>=i?'100':p>99.99?'plus de 99,99':p>0&&p<.01?'moins de 0,01':p.toFixed(2).replace('.',',');
 h+=`<div class="r"><span>P${i} ou mieux</span><b>${txt} %</b></div><div class="bar" style="width:${p}%"></div>`}
+h+='</details>';
 const box=(cls,title,n,info)=>{const miss=Math.max(0,(n-o.k)*300-o.c);return `<div class="box ${cls}"><h2>${title}</h2><small>${info}</small><div class="num">${miss?miss.toLocaleString('fr-FR'):'✅'}</div><div>${miss?'cristaux manquants pour le P10':'Tu as assez pour le P10'}</div><small>P10 en ${n} tirages au total</small></div>`};
 const lucky=i=>i<80-o.y?0:1+Math.floor((i-80+o.y)/80);let best=0;while(level(o,o.m+lucky(best),best)<10)best++;
-h+=box('pire','🔴 PIRE CAS',need,'Tous les 50/50 perdus : un héros tous les 160 tirages')+box('best','🟢 MEILLEUR CAS',best,'Tous les 50/50 gagnés : un héros tous les 80 tirages');
-$('out').innerHTML=h;$('h').textContent=$('n').value.trim()||'Calculateur d’invocations'}
+h+='<div class="duo">'+box('pire','🔴 PIRE CAS',need,'Tous les 50/50 perdus : un héros tous les 160 tirages')+box('best','🟢 MEILLEUR CAS',best,'Tous les 50/50 gagnés : un héros tous les 80 tirages')+'</div>';
+$('out').innerHTML=h;cart(o);
+const miss=n=>Math.max(0,(n-o.k)*300-o.c);
+euros([['Cadeau des 120 tirages',miss(120-o.d)],['Cadeau des 200 tirages',miss(200-o.d)],['🟢 P10, meilleur cas',miss(best)],['🔴 P10, pire cas',miss(need)]]);$('h').textContent=$('n').value.trim()||'Calculateur d’invocations'}
 document.addEventListener('input',show);document.addEventListener('change',show);show();
-</script></body></html>
+</script><script>
+(()=>{const end=new Date('2026-12-30T10:00:00+01:00'),el=document.getElementById('cd');
+function tick(){const s=Math.floor((end-Date.now())/1000);
+el.innerHTML=s<=0?'<div class="fin">La version 3.0 est là : vérifie en jeu !</div>':[['jours',s/86400],['heures',s/3600%24],['min',s/60%60],['sec',s%60]].map(([n,x])=>`<div><strong>${String(Math.floor(x)).padStart(2,'0')}</strong>${n}</div>`).join('')}
+tick();setInterval(tick,1000)})();
+</script>
+</body></html>
